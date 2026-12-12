@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 import "./ExploreFood.css";
+import Footer from "../components/Footer";
 
 const categories = [
   "All",
@@ -58,22 +59,34 @@ const meals = [
 
 const cooks = [
   {
+    id: "amma-kitchen",
     name: "Amma's Kitchen",
     speciality: "Traditional South Indian food",
     rating: "4.9",
-    image: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=600"
+    image: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=700",
+    tag: "Traditional Favourite",
+    plans: "Daily & Monthly Plans",
+    accent: "spice"
   },
   {
+    id: "lakshmi-homemade",
     name: "Lakshmi's Homemade",
     speciality: "Authentic homemade meals",
     rating: "4.8",
-    image: "https://images.unsplash.com/photo-1556911261-6bd341186b2f?w=600"
+    image: "https://images.unsplash.com/photo-1556911261-6bd341186b2f?w=700",
+    tag: "Made with Love",
+    plans: "Weekly & Monthly Plans",
+    accent: "leaf"
   },
   {
+    id: "anus-kitchen",
     name: "Anu's Kitchen",
     speciality: "Snacks and traditional recipes",
     rating: "4.7",
-    image: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=600"
+    image: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=700",
+    tag: "Homemade Specials",
+    plans: "Daily & Weekly Plans",
+    accent: "flower"
   }
 ];
 
@@ -176,54 +189,52 @@ function ExploreFood() {
         </div>
       </section>
 
-      
-{/* CATEGORIES */}
-<section className="explore-section category-showcase">
-  <div className="category-content">
-    <div className="explore-section-heading">
-      <div>
-        <span className="explore-eyebrow">
-          FIND YOUR FAVOURITE
-        </span>
-        <h2>Explore by category</h2>
-      </div>
-      <p>A little something for every craving.</p>
-    </div>
+      {/* CATEGORIES */}
+      <section className="explore-section category-showcase">
+        <div className="category-content">
+          <div className="explore-section-heading">
+            <div>
+              <span className="explore-eyebrow">
+                FIND YOUR FAVOURITE
+              </span>
+              <h2>Explore by category</h2>
+            </div>
+            <p>A little something for every craving.</p>
+          </div>
 
-    <div className="food-category-list">
-      {categories.map((category) => (
-        <button
-          key={category}
-          className={
-            activeCategory === category
-              ? "food-category active"
-              : "food-category"
-          }
-          onClick={() => setActiveCategory(category)}
+          <div className="food-category-list">
+            {categories.map((category) => (
+              <button
+                key={category}
+                className={
+                  activeCategory === category
+                    ? "food-category active"
+                    : "food-category"
+                }
+                onClick={() => setActiveCategory(category)}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <motion.div
+          className="category-animation"
+          initial={{ opacity: 0, x: 35 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
         >
-          {category}
-        </button>
-      ))}
-    </div>
-  </div>
-
-  <motion.div
-    className="category-animation"
-    initial={{ opacity: 0, x: 35 }}
-    whileInView={{ opacity: 1, x: 0 }}
-    viewport={{ once: true }}
-    transition={{ duration: 0.8 }}
-  >
-    <img
-      src="/images/cooknest-cooking.gif"
-      alt="Homemade food being prepared"
-    />
-    <div className="animation-caption">
-      <span>♡</span> A little love in every recipe
-    </div>
-  </motion.div>
-</section>
-
+          <img
+            src="/images/cooknest-cooking.gif"
+            alt="Homemade food being prepared"
+          />
+          <div className="animation-caption">
+            <span>♡</span> A little love in every recipe
+          </div>
+        </motion.div>
+      </section>
 
       {/* POPULAR MEALS */}
       <section className="explore-section meals-section" id="meals">
@@ -278,44 +289,114 @@ function ExploreFood() {
 
       {/* FEATURED HOME COOKS */}
       <section className="cooks-section" id="cooks">
-        <div className="explore-section-heading">
+
+        <div className="cooks-heading">
           <div>
-            <span className="explore-eyebrow">THE HEART OF COOKNEST</span>
-            <h2>Meet our home cooks</h2>
+            <span className="explore-eyebrow">
+              THE HEART OF COOKNEST
+            </span>
+
+            <h2>Meet the hands behind your meals</h2>
+
+            <p>
+              Every kitchen has a story. Discover the people
+              who make homemade food special.
+            </p>
           </div>
-          <p>Real people. Real kitchens. Real homemade goodness.</p>
+
+        <Link
+  to="/home-cooks"
+  className="meet-cook-link cooks-section-link"
+>
+  Explore All Home Cooks →
+</Link>
         </div>
 
         <div className="cook-grid">
+
           {cooks.map((cook, index) => (
-            <motion.div
-              className="cook-card"
-              key={cook.name}
-              initial={{ opacity: 0, y: 25 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.12 }}
-              whileHover={{ y: -6 }}
+            <motion.article
+              className={`cook-card cook-${cook.accent}`}
+              key={cook.id}
+              initial={{
+                opacity: 0,
+                y: 45,
+                rotate: index % 2 === 0 ? -3 : 3
+              }}
+              whileInView={{
+                opacity: 1,
+                y: 0,
+                rotate: 0
+              }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.7,
+                delay: index * 0.15,
+                ease: "easeOut"
+              }}
+              whileHover={{
+                y: -12,
+                rotate: index % 2 === 0 ? -1 : 1,
+                transition: { duration: 0.3 }
+              }}
             >
-              <img src={cook.image} alt={cook.name} />
-              <div className="cook-info">
-                <h3>{cook.name}</h3>
-                <p>{cook.speciality}</p>
-                <span>★ {cook.rating} Customer rating</span>
+
+              {/* Decorative floating elements */}
+              <span className="cook-decoration cook-decoration-one">
+                ✦
+              </span>
+
+              <span className="cook-decoration cook-decoration-two">
+                ♡
+              </span>
+
+              {/* Cook photograph */}
+              <div className="cook-photo-wrap">
+                <div className="cook-photo">
+                  <img src={cook.image} alt={cook.name} />
+                </div>
+
+                <span className="cook-tag">
+                  {cook.tag}
+                </span>
+
+                <span className="cook-rating">
+                  ★ {cook.rating}
+                </span>
               </div>
-            </motion.div>
+
+              {/* Layered information panel */}
+              <div className="cook-info">
+                <span className="cook-speciality-label">
+                  HOME CHEF
+                </span>
+
+                <h3>{cook.name}</h3>
+
+                <p>{cook.speciality}</p>
+
+                <div className="cook-plan">
+                  <span>♡</span>
+                  {cook.plans}
+                </div>
+
+                <Link
+                  to={`/home-cooks/${cook.id}`}
+                  className="meet-cook-link"
+                >
+                  Meet this Cook
+                  <span>→</span>
+                </Link>
+              </div>
+
+            </motion.article>
           ))}
+
         </div>
       </section>
 
-      {/* FOOTER */}
-      <footer className="explore-footer">
-        <div className="explore-logo">
-          <img src="/images/Cooknest-icon.png" alt="" />
-          <span>Cook<span>Nest</span>.</span>
-        </div>
-        <p>Made with care, for the love of homemade food.</p>
-      </footer>
+      {/* REUSABLE LANDING PAGE FOOTER */}
+      <Footer />
 
     </div>
   );

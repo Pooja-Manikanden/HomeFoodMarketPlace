@@ -1,7 +1,9 @@
 
 import { Routes, Route } from "react-router-dom";
 import { motion } from "motion/react";
-
+import { LocationProvider } from "./context/LocationContext";
+import HomeCooks from "./pages/HomeCooks";
+import Register from "./pages/Register";
 
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
@@ -54,17 +56,23 @@ function LandingPage() {
 
       <Footer />
     </div>
+
   );
 }
 
 function App() {
   return (
-    <Routes>
-      <Route path="/" element={<LandingPage />} />
-      <Route path="/login" element={<Login />} />
-      <Route path="/explore" element={<ExploreFood />} />
-    </Routes>
+    <LocationProvider>
+      <Routes>
+        <Route path="/register" element={<Register />} />
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/explore" element={<ExploreFood />} />
+        <Route path="/home-cooks" element={<HomeCooks />} />
+      </Routes>
+    </LocationProvider>
   );
+  
 }
 
 export default App;

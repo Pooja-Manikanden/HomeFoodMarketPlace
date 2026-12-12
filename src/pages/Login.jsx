@@ -1,10 +1,19 @@
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import LocationPopup from "../components/LocationPopup";
+import { useLocationContext } from "../context/LocationContext";
 import "./Login.css";
 
 function Login() {
   const navigate = useNavigate();
+  const { location } = useLocationContext();
+const [showLocationPopup, setShowLocationPopup] = useState(false);
+
+function handleLocationContinue() {
+  setShowLocationPopup(false);
+  navigate("/explore");
+}
 
   const [role, setRole] = useState("customer");
   const [showPassword, setShowPassword] = useState(false);
@@ -14,24 +23,27 @@ function Login() {
   const [message, setMessage] = useState("");
 
   function handleSubmit(e) {
-    e.preventDefault();
-    setMessage("");
+  e.preventDefault();
+  setMessage("");
 
-    if (!email.trim() || !password.trim()) {
-      setMessage("Please enter your email and password.");
-      return;
-    }
-
-    // Frontend demonstration only.
-    // Real authentication will be added later.
-
-    if (role === "customer") {
-      navigate("/explore");
-    } else {
-      setMessage("Seller dashboard is under development.");
-    }
+  if (!email.trim() || !password.trim()) {
+    setMessage("Please enter your email and password.");
+    return;
   }
 
+  // Frontend demonstration only.
+  // Real authentication will be added later.
+
+  if (role === "customer") {
+    if (location) {
+      navigate("/explore");
+    } else {
+      setShowLocationPopup(true);
+    }
+  } else {
+    setMessage("Seller dashboard is under development.");
+  }
+}
   return (
     <div className="login-page">
       <div className="login-container">
@@ -198,7 +210,9 @@ function Login() {
 
           </div>
         </section>
-
+{showLocationPopup && (
+  <LocationPopup onContinue={handleLocationContinue} />
+)}
       </div>
     </div>
   );

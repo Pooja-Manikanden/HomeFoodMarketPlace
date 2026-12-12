@@ -1,0 +1,253 @@
+
+/* =================================
+   COOKNEST - REGISTER PAGE
+   Cream + Terracotta Theme
+================================= */
+
+.register-page {
+  min-height: 100vh;
+  background: #fff9f1;
+  color: #38271f;
+}
+
+/* Header */
+
+.register-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 8%;
+  background: #fffdf9;
+  border-bottom: 1px solid #f0e5d9;
+}
+
+.register-logo {
+  color: #ad593d;
+  font-size: 27px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.register-logo span {
+  color: #e5a45f;
+}
+
+.register-header p {
+  font-size: 14px;
+  color: #76665d;
+}
+
+.register-header a:not(.register-logo) {
+  color: #ad593d;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Main section */
+
+.register-main {
+  padding: 55px 20px 75px;
+}
+
+.register-container {
+  max-width: 650px;
+  margin: auto;
+  padding: 38px;
+  background: #fffdf9;
+  border: 1px solid #f0e5d9;
+  border-radius: 20px;
+  box-shadow: 0 12px 40px rgba(91, 55, 35, 0.07);
+}
+
+/* Heading */
+
+.register-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.register-tag {
+  color: #ad593d;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.register-heading h1 {
+  margin: 12px 0;
+  font-size: 30px;
+  color: #38271f;
+}
+
+.register-heading p {
+  color: #85766d;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Role selection */
+
+.role-selection {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 32px;
+}
+
+.role-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 20px;
+  background: #fffaf4;
+  border: 1.5px solid #eadfd3;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.role-card:hover {
+  border-color: #c77b5c;
+  transform: translateY(-3px);
+}
+
+.role-card.active {
+  background: #fff0e6;
+  border: 2px solid #ad593d;
+}
+
+.role-icon {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.role-title {
+  color: #38271f;
+  font-size: 15px;
+  font-weight: 750;
+  margin-bottom: 7px;
+}
+
+.role-description {
+  color: #85766d;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Form */
+
+.register-form h2 {
+  font-size: 19px;
+  margin-bottom: 22px;
+  color: #493329;
+}
+
+.register-field {
+  margin-bottom: 18px;
+}
+
+.register-field label {
+  display: block;
+  margin-bottom: 8px;
+  color: #554137;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.register-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 15px;
+  background: #fffaf5;
+  border: 1px solid #e8dbce;
+  border-radius: 9px;
+  outline: none;
+  font-size: 14px;
+  color: #38271f;
+  transition: 0.2s ease;
+}
+
+.register-field input:focus {
+  border-color: #ad593d;
+  box-shadow: 0 0 0 3px rgba(173, 89, 61, 0.1);
+}
+
+.register-field input::placeholder {
+  color: #b4a59a;
+}
+
+/* Submit button */
+
+.register-submit {
+  width: 100%;
+  padding: 15px;
+  margin-top: 8px;
+  background: #ad593d;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.register-submit:hover {
+  background: #91452e;
+  transform: translateY(-2px);
+}
+
+/* Messages */
+
+.register-message {
+  padding: 11px;
+  background: #fff0e6;
+  color: #91452e;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Login link */
+
+.register-login {
+  margin-top: 22px;
+  text-align: center;
+  color: #85766d;
+  font-size: 13px;
+}
+
+.register-login a {
+  color: #ad593d;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .register-header {
+    padding: 18px 5%;
+  }
+
+  .register-header p {
+    font-size: 12px;
+  }
+
+  .register-main {
+    padding: 30px 14px 50px;
+  }
+
+  .register-container {
+    padding: 24px 18px;
+  }
+
+  .register-heading h1 {
+    font-size: 24px;
+  }
+
+  .role-selection {
+    grid-template-columns: 1fr;
+  }
+}

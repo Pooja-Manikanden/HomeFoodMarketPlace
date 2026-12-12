@@ -1,0 +1,194 @@
+
+.location-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: rgba(35, 24, 19, 0.65);
+  backdrop-filter: blur(5px);
+}
+
+.location-popup {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  padding: 38px 35px 28px;
+  border-radius: 25px;
+  background: #fff9f1;
+  text-align: center;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.2);
+  animation: locationAppear 0.4s ease;
+}
+
+@keyframes locationAppear {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.location-close {
+  position: absolute;
+  top: 13px;
+  right: 17px;
+  border: none;
+  background: none;
+  color: #8a786d;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+.location-icon {
+  width: 76px;
+  height: 76px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: #f3e1d2;
+  color: #ad593d;
+  font-size: 39px;
+}
+
+.location-eyebrow {
+  color: #ad593d;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.location-popup h2 {
+  margin: 13px 0 12px;
+  color: #38251e;
+  font-family: Georgia, serif;
+  font-size: 29px;
+  line-height: 1.25;
+}
+
+.location-description {
+  margin: 0 auto;
+  color: #806e62;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.location-benefits {
+  margin: 23px 0;
+  padding: 15px 18px;
+  border-radius: 13px;
+  background: #f5ebdf;
+  text-align: left;
+}
+
+.location-benefits p {
+  margin: 9px 0;
+  color: #594338;
+  font-size: 12px;
+}
+
+.allow-location-button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: #ad593d;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.allow-location-button:hover {
+  background: #87432e;
+  transform: translateY(-2px);
+}
+
+.allow-location-button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+  transform: none;
+}
+
+.manual-location-button {
+  display: block;
+  width: 100%;
+  margin-top: 13px;
+  padding: 10px;
+  border: none;
+  background: transparent;
+  color: #ad593d;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.manual-location-form {
+  text-align: left;
+}
+
+.manual-location-form label {
+  display: block;
+  margin-bottom: 8px;
+  color: #38251e;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.manual-location-form input {
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 15px;
+  padding: 13px;
+  border: 1px solid #eadfd3;
+  border-radius: 9px;
+  outline: none;
+  background: white;
+  color: #38251e;
+}
+
+.manual-location-form input:focus {
+  border-color: #ad593d;
+}
+
+.location-error {
+  margin: 13px 0 0;
+  color: #b33b32;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.skip-location-button {
+  margin-top: 13px;
+  padding: 7px 12px;
+  border: none;
+  background: transparent;
+  color: #806e62;
+  font-size: 11px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.location-note {
+  margin: 12px 0 0;
+  color: #9a897e;
+  font-size: 10px;
+}
+
+@media (max-width: 480px) {
+  .location-popup {
+    padding: 35px 22px 24px;
+  }
+
+  .location-popup h2 {
+    font-size: 25px;
+  }
+}
